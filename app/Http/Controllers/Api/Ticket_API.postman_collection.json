@@ -1,0 +1,68 @@
+{
+  "info": {
+    "name": "Ticket API - Helpdesk",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. GET List Tiket",
+      "request": { "method": "GET", "url": "http://127.0.0.1:8000/api/v1/tickets?per_page=10" }
+    },
+    {
+      "name": "2. GET List Tiket Filter Status",
+      "request": { "method": "GET", "url": "http://127.0.0.1:8000/api/v1/tickets?status=baru&per_page=5" }
+    },
+    {
+      "name": "3. GET List Tiket Search",
+      "request": { "method": "GET", "url": "http://127.0.0.1:8000/api/v1/tickets?search=Printer" }
+    },
+    {
+      "name": "4. GET Detail Tiket",
+      "request": { "method": "GET", "url": "http://127.0.0.1:8000/api/v1/tickets/1" }
+    },
+    {
+      "name": "5. POST Buat Tiket",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"judul\":\"Laptop tidak menyala\",\"deskripsi\":\"Laptop mati total setelah update\",\"category_id\":1,\"prioritas\":\"tinggi\",\"status\":\"baru\"}" },
+        "url": "http://127.0.0.1:8000/api/v1/tickets"
+      }
+    },
+    {
+      "name": "6. PUT Update Tiket",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"judul\":\"Laptop tidak menyala - UPDATED\",\"prioritas\":\"sedang\"}" },
+        "url": "http://127.0.0.1:8000/api/v1/tickets/1"
+      }
+    },
+    {
+      "name": "7. PATCH Update Status (Aturan Bisnis)",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"status\":\"diproses\"}" },
+        "url": "http://127.0.0.1:8000/api/v1/tickets/1/status"
+      }
+    },
+    {
+      "name": "8. DELETE Hapus Tiket",
+      "request": { "method": "DELETE", "url": "http://127.0.0.1:8000/api/v1/tickets/1" }
+    },
+    {
+      "name": "9. GET List Kategori",
+      "request": { "method": "GET", "url": "http://127.0.0.1:8000/api/v1/categories" }
+    },
+    {
+      "name": "10. POST Validasi Gagal (422)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Accept", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"judul\":\"\"}" },
+        "url": "http://127.0.0.1:8000/api/v1/tickets"
+      }
+    }
+  ]
+}
